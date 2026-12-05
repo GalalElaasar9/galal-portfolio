@@ -2,6 +2,7 @@ import { motion } from "framer-motion";
 import { Cloud, Cpu, Database, Palette } from "lucide-react";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useI18n } from "@/lib/i18n";
+import { SpotlightCard } from "./SpotlightCard";
 
 export function Skills() {
   const { t, lang } = useI18n();
@@ -34,25 +35,25 @@ export function Skills() {
     },
     {
       icon: Database,
-      titleEn: "State, Data & Charts",
+      titleEn: "State, Data & Analytics",
       titleAr: "إدارة الحالة والبيانات",
       items: [
         { name: "Zustand & Context API", level: 90 },
         { name: "Redux Toolkit", level: 84 },
         { name: "React Query & Axios", level: 88 },
-        { name: "Recharts Visualization", level: 85 },
+        { name: "Recharts & XLSX Export", level: 88 },
       ],
     },
     {
       icon: Cloud,
-      titleEn: "Cloud, Auth & PWA",
-      titleAr: "السحابة والمصادقة و PWA",
+      titleEn: "Cloud, Real-Time & PWA",
+      titleAr: "السحابة والتزامن و PWA",
       items: [
+        { name: "Firebase & Firestore", level: 88 },
         { name: "Supabase Realtime", level: 86 },
-        { name: "Firebase Auth & Cloud", level: 84 },
+        { name: "Express & WebSockets", level: 82 },
         { name: "Clerk & Hygraph CMS", level: 82 },
-        { name: "PWA & Service Workers", level: 86 },
-        { name: "Git & GitHub", level: 92 },
+        { name: "PWA & Git / GitHub", level: 90 },
       ],
     },
   ];
@@ -69,8 +70,11 @@ export function Skills() {
     "React Query",
     "Axios",
     "Recharts",
-    "Supabase",
+    "XLSX",
     "Firebase",
+    "Supabase",
+    "Express",
+    "WebSockets",
     "Clerk",
     "Hygraph CMS",
     "PWA",
@@ -82,7 +86,7 @@ export function Skills() {
 
   return (
     <section id="skills" className="py-24">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <p className="text-xs font-mono font-semibold text-primary tracking-widest uppercase">
@@ -103,41 +107,42 @@ export function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ delay: reduced ? 0 : gi * 0.06, duration: 0.45 }}
-              className="rounded-3xl border border-border bg-card p-6 md:p-7 shadow-[var(--shadow-card)]"
             >
-              <div className="flex items-center gap-3 mb-6">
-                <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary grid place-items-center">
-                  <g.icon className="h-5 w-5" />
-                </div>
-                <h3 className="text-lg font-bold">
-                  {lang === "ar" ? g.titleAr : g.titleEn}
-                </h3>
-              </div>
-
-              <div className="space-y-4">
-                {g.items.map((s, si) => (
-                  <div key={s.name}>
-                    <div className="flex justify-between text-xs sm:text-sm mb-1.5">
-                      <span className="font-medium text-foreground">{s.name}</span>
-                      <span className="font-mono text-muted-foreground">{s.level}%</span>
-                    </div>
-                    <div className="h-2 rounded-full bg-muted overflow-hidden">
-                      <motion.div
-                        initial={reduced ? { width: `${s.level}%` } : { width: 0 }}
-                        whileInView={{ width: `${s.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{
-                          duration: reduced ? 0 : 0.9,
-                          ease: "easeOut",
-                          delay: reduced ? 0 : si * 0.05,
-                        }}
-                        className="h-full rounded-full"
-                        style={{ background: "var(--gradient-primary)" }}
-                      />
-                    </div>
+              <SpotlightCard className="p-6 md:p-7 h-full">
+                <div className="flex items-center gap-3 mb-6">
+                  <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary grid place-items-center">
+                    <g.icon className="h-5 w-5" />
                   </div>
-                ))}
-              </div>
+                  <h3 className="text-lg font-bold">
+                    {lang === "ar" ? g.titleAr : g.titleEn}
+                  </h3>
+                </div>
+
+                <div className="space-y-4">
+                  {g.items.map((s, si) => (
+                    <div key={s.name}>
+                      <div className="flex justify-between text-xs sm:text-sm mb-1.5">
+                        <span className="font-medium text-foreground">{s.name}</span>
+                        <span className="font-mono text-muted-foreground">{s.level}%</span>
+                      </div>
+                      <div className="h-2 rounded-full bg-muted overflow-hidden">
+                        <motion.div
+                          initial={reduced ? { width: `${s.level}%` } : { width: 0 }}
+                          whileInView={{ width: `${s.level}%` }}
+                          viewport={{ once: true }}
+                          transition={{
+                            duration: reduced ? 0 : 0.9,
+                            ease: "easeOut",
+                            delay: reduced ? 0 : si * 0.05,
+                          }}
+                          className="h-full rounded-full"
+                          style={{ background: "var(--gradient-primary)" }}
+                        />
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </SpotlightCard>
             </motion.div>
           ))}
         </div>

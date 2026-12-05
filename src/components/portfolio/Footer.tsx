@@ -5,7 +5,7 @@ export function Footer() {
   const { t } = useI18n();
   return (
     <footer className="py-10 border-t border-border/70 bg-background">
-      <div className="max-w-6xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm text-muted-foreground">
         <div className="flex items-center gap-2.5">
           <span
             className="h-7 w-7 rounded-lg grid place-items-center text-[10px] font-extrabold text-primary-foreground"

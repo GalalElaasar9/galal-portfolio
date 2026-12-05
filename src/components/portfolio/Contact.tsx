@@ -4,6 +4,7 @@ import { useState } from "react";
 import { toast } from "sonner";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useI18n } from "@/lib/i18n";
+import { SpotlightCard } from "./SpotlightCard";
 
 const EMAIL = "galalelaasar552002@gmail.com";
 
@@ -57,7 +58,7 @@ export function Contact() {
 
   return (
     <section id="contact" className="py-24 bg-muted/25 border-t border-border/50">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="max-w-2xl mb-12">
           <p className="text-xs font-mono font-semibold text-primary tracking-widest uppercase">
             {t("contact.kicker")}
@@ -69,16 +70,15 @@ export function Contact() {
         </div>
 
         <div className="grid lg:grid-cols-12 gap-6 items-start">
-          {/* Left Info Column */}
           <motion.div
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45 }}
-            className="lg:col-span-5 space-y-4"
+            className="lg:col-span-5"
           >
-            <div className="rounded-3xl border border-border bg-card p-6 shadow-[var(--shadow-card)] space-y-5">
-              <div className="flex items-center justify-between">
+            <SpotlightCard className="p-6 space-y-5">
+              <div className="flex items-center justify-between gap-2">
                 <h3 className="text-base font-bold">{t("contact.direct")}</h3>
                 <span className="inline-flex items-center gap-1.5 text-xs font-medium text-emerald-500">
                   <Clock className="h-3.5 w-3.5" />
@@ -96,7 +96,11 @@ export function Contact() {
                   onClick={copyEmail}
                   className="shrink-0 inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full border border-border bg-card hover:border-primary hover:text-primary text-xs font-semibold transition-colors cursor-pointer"
                 >
-                  {copied ? <Check className="h-3.5 w-3.5 text-emerald-500" /> : <Copy className="h-3.5 w-3.5" />}
+                  {copied ? (
+                    <Check className="h-3.5 w-3.5 text-emerald-500" />
+                  ) : (
+                    <Copy className="h-3.5 w-3.5" />
+                  )}
                   {t("contact.copyEmail")}
                 </button>
               </div>
@@ -125,10 +129,9 @@ export function Contact() {
                   </a>
                 ))}
               </div>
-            </div>
+            </SpotlightCard>
           </motion.div>
 
-          {/* Right Form Column */}
           <motion.form
             initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -145,7 +148,8 @@ export function Contact() {
             <button
               type="submit"
               disabled={sending}
-              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full bg-primary text-primary-foreground text-sm font-semibold shadow-[var(--shadow-elegant)] hover:translate-y-[-2px] transition-all disabled:opacity-60 cursor-pointer"
+              className="group inline-flex items-center gap-2 px-6 py-3.5 rounded-full text-primary-foreground text-sm font-semibold shadow-[var(--shadow-elegant)] hover:translate-y-[-2px] transition-all disabled:opacity-60 cursor-pointer"
+              style={{ background: "var(--gradient-primary)" }}
             >
               {sending ? t("contact.sending") : t("contact.send")}
               <Send className="h-4 w-4 transition-transform group-hover:translate-x-1 rtl:rotate-180 rtl:group-hover:-translate-x-1" />

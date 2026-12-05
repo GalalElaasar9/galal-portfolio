@@ -4,17 +4,40 @@ import { useEffect, useState } from "react";
 import { useTheme } from "@/hooks/use-theme";
 import { useI18n } from "@/lib/i18n";
 
+const sectionIds = ["about", "experience", "projects", "services", "skills", "contact"] as const;
+
 export function Navbar() {
   const { theme, toggle } = useTheme();
   const { t, lang, toggle: toggleLang } = useI18n();
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<string>("");
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 24);
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
     return () => window.removeEventListener("scroll", onScroll);
+  }, []);
+
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const entry of entries) {
+          if (entry.isIntersecting) {
+            setActiveSection(`#${entry.target.id}`);
+          }
+        }
+      },
+      { rootMargin: "-35% 0px -55% 0px" },
+    );
+
+    for (const id of sectionIds) {
+      const el = document.getElementById(id);
+      if (el) observer.observe(el);
+    }
+
+    return () => observer.disconnect();
   }, []);
 
   const links = [
@@ -33,7 +56,7 @@ export function Navbar() {
         animate={{ y: 0, opacity: 1 }}
         transition={{ duration: 0.5, ease: "easeOut" }}
         aria-label="Primary Navigation"
-        className={`pointer-events-auto max-w-6xl mx-auto rounded-2xl transition-all duration-300 ${
+        className={`pointer-events-auto max-w-7xl mx-auto rounded-2xl transition-all duration-300 ${
           scrolled
             ? "glass-surface border border-border/80 shadow-[var(--shadow-card)] px-4 sm:px-5 h-14"
             : "bg-transparent border border-transparent px-2 h-16"
@@ -55,16 +78,30 @@ export function Navbar() {
         </a>
 
         <ul className="hidden lg:flex items-center gap-1 text-sm text-muted-foreground">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="px-3.5 py-1.5 rounded-full hover:text-foreground hover:bg-muted/70 transition-colors"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
+          {links.map((l) => {
+            const isActive = activeSection === l.href;
+            return (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  className={`relative px-3.5 py-1.5 rounded-full transition-colors ${
+                    isActive
+                      ? "text-foreground font-semibold"
+                      : "hover:text-foreground hover:bg-muted/60"
+                  }`}
+                >
+                  {isActive && (
+                    <motion.span
+                      layoutId="nav-active-pill"
+                      transition={{ type: "spring", stiffness: 420, damping: 32 }}
+                      className="absolute inset-0 rounded-full bg-primary/12 border border-primary/25 -z-10"
+                    />
+                  )}
+                  {l.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
         <div className="flex items-center gap-2">
@@ -114,7 +151,7 @@ export function Navbar() {
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: -10, scale: 0.98 }}
             transition={{ duration: 0.2 }}
-            className="pointer-events-auto lg:hidden max-w-6xl mx-auto mt-2 rounded-2xl border border-border glass-surface p-4 shadow-[var(--shadow-elegant)]"
+            className="pointer-events-auto lg:hidden max-w-7xl mx-auto mt-2 rounded-2xl border border-border glass-surface p-4 shadow-[var(--shadow-elegant)]"
           >
             <ul className="grid grid-cols-2 gap-1.5">
               {links.map((l) => (
@@ -122,7 +159,11 @@ export function Navbar() {
                   <a
                     href={l.href}
                     onClick={() => setMobileOpen(false)}
-                    className="block px-3.5 py-2.5 rounded-xl text-sm font-medium text-muted-foreground hover:text-foreground hover:bg-muted/70 transition-colors"
+                    className={`block px-3.5 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+                      activeSection === l.href
+                        ? "bg-primary/12 text-primary font-semibold"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/70"
+                    }`}
                   >
                     {l.label}
                   </a>

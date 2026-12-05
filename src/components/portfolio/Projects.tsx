@@ -1,8 +1,19 @@
 import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { ArrowUpRight, ExternalLink, Eye, Github, Search, Sparkles, X } from "lucide-react";
+import {
+  ArrowUpRight,
+  CheckCircle2,
+  ExternalLink,
+  Eye,
+  Github,
+  Layers,
+  Search,
+  Sparkles,
+  Wallet,
+  X,
+} from "lucide-react";
 import { useEffect, useMemo, useState } from "react";
-import raseediCover from "@/assets/raseedi-cover.svg";
 import alasrCover from "@/assets/alasr-cover.svg";
+import raseediCover from "@/assets/raseedi-cover.svg";
 import weatherApp from "@/assets/weather-app.png";
 import youtubeClone from "@/assets/youtube-clone.png";
 import prayerTimes from "@/assets/prayer-times.png";
@@ -25,14 +36,52 @@ import { AnimatedCount } from "./AnimatedCount";
 import { ProjectModal } from "./ProjectModal";
 import { ProjectSkeleton } from "./ProjectSkeleton";
 import { ProjectsEmptyState } from "./ProjectsEmptyState";
-import type { Category, Project } from "./project-types";
+import { SpotlightCard } from "./SpotlightCard";
+import type { Project, ProjectFilterTab } from "./project-types";
 
 const projects: Project[] = [
   {
+    id: "elaasar-cash",
+    title: "Elaasar Cash — Vodafone Cash & POS System",
+    titleAr: "الأعصر كاش — منظومة إدارة فودافون كاش والمبيعات",
+    featured: true,
+    domain: "fintech",
+    badgeEn: "Fintech · POS & Cash",
+    badgeAr: "منظومة كاش ومبيعات",
+    year: "2026",
+    descEn:
+      "Full-scale Vodafone Cash, InstaPay, wallet limits, daily audit ledger, device inventory, and client/supplier accounting platform with Firebase & WebSocket sync.",
+    descAr:
+      "منظومة متكاملة لإدارة محافظ فودافون كاش وإنستاباي، مصفوفة الليميت، دفتر اليومية والجرد الآلي، مخزون الأجهزة، وحسابات العملاء والموردين مع مزامنة سحابية لحظية.",
+    longEn:
+      "Elaasar Cash (الأعصر كاش) is a comprehensive production business system engineered to run mobile cash transfer operations and retail sales. It manages multi-wallet Vodafone Cash & InstaPay limits, real-time daily transaction logs (#daily), automated end-of-day audits, device inventory & purchases, client/supplier ledgers, capital tracking, Cashier Mode PIN permissions, Excel (XLSX) exports, and printable receipts.",
+    longAr:
+      "الأعصر كاش هو نظام تشغيلي متكامل لإدارة معاملات فودافون كاش وإنستاباي والمبيعات اليومية. يدير النظام حدود المحافظ ومصفوفة الليميت، دفتر اليومية الشامل (#daily) والجرد اليومي الآلي، مخزون الأجهزة والمشتريات، حسابات العملاء والموردين ورأس المال، وصلاحيات الكاشير والمالك برقم سري (PIN)، مع مزامنة فورية عبر Firebase و WebSockets وتصدير تقارير Excel وطباعة الفواتير.",
+    highlightsEn: [
+      "Vodafone Cash & InstaPay wallet limits matrix & calculator",
+      "Comprehensive daily log (#daily) & automated daily cash audit",
+      "Inventory, POS sales, purchases, client & supplier ledgers",
+      "Role-gated Cashier Mode, Firebase + WebSocket sync & XLSX export",
+    ],
+    highlightsAr: [
+      "إدارة محافظ فودافون كاش وإنستاباي ومصفوفة الليميت المتبقي",
+      "دفتر اليومية الشامل (#daily) والجرد والتقفيل اليومي الآلي",
+      "إدارة مخزون الأجهزة والمبيعات والمشتريات وحسابات العملاء والموردين",
+      "نظام صلاحيات للكاشير والمالك مع مزامنة Firebase + WebSockets وتصدير Excel",
+    ],
+    stack: ["React", "Tailwind CSS", "Firebase", "Recharts", "Express", "WebSockets", "XLSX"],
+    link: "https://elaasar.vercel.app/#daily",
+    repo: "https://github.com/GalalElaasar9/Elaasar-cash.git",
+    cover: alasrCover,
+    gallery: [alasrCover],
+    category: "react",
+  },
+  {
     id: "raseedi",
-    title: "Raseedi — Income & Expense Tracker",
+    title: "Raseedi — Income & Student Tracker",
     titleAr: "رصيدي — متتبع الدخل والطلاب والمصروفات",
     featured: true,
+    domain: "fintech",
     badgeEn: "Fintech · Cloud PWA",
     badgeAr: "تطبيق مالي · PWA",
     year: "2026",
@@ -41,7 +90,7 @@ const projects: Project[] = [
     descAr:
       "تطبيق ويب تقدمي (PWA) متكامل لتتبع الدخل الشهري، حسابات الطلاب، والمصروفات مع مزامنة سحابية لحظية عبر Supabase ورسوم بيانية تفاعلية.",
     longEn:
-      "Raseedi is an Arabic-first Progressive Web App engineered to manage monthly income streams, student subscriptions, withdrawals, and savings goals in one unified workspace. It combines account-isolated local-first storage with real-time cloud synchronization via Supabase Realtime and Firebase Authentication, plus interactive Bar and Donut analytics powered by Recharts.",
+      "Raseedi (رصيدي) is an Arabic-first Progressive Web App engineered to manage monthly income streams, student subscriptions, withdrawals, and savings goals in one unified workspace. It combines account-isolated local-first storage with real-time cloud synchronization via Supabase Realtime and Firebase Authentication, plus interactive Bar and Donut analytics powered by Recharts.",
     longAr:
       "رصيدي هو تطبيق ويب تقدمي (PWA) مصمم لإدارة مصادر الدخل الشهري، اشتراكات الطلاب، المسحوبات، والأهداف المالية في مساحة واحدة منظمة. يجمع بين التخزين المحلي المعزول لكل حساب والمزامنة السحابية الفورية عبر Supabase Realtime و Firebase Auth، مع تحليلات ورسوم بيانية تفاعلية باستخدام Recharts ودعم التثبيت والعمل دون اتصال.",
     highlightsEn: [
@@ -64,44 +113,11 @@ const projects: Project[] = [
     category: "react",
   },
   {
-    id: "al-asr",
-    title: "Al-Asr — Daily Planner & Worship Companion",
-    titleAr: "العَصر — رفيق التخطيط اليومي والأوراد",
-    featured: true,
-    badgeEn: "Productivity · Daily",
-    badgeAr: "تخطيط يومي · أوراد",
-    year: "2026",
-    descEn:
-      "A calm, distraction-free daily planner combining personal tasks, habits, goals, daily Quran Wird, and morning/evening Adhkar in one serene interface.",
-    descAr:
-      "منصة هادئة ومريحة للتخطيط اليومي، تنظيم المهام والأهداف، ومتابعة العادات والورد اليومي من القرآن والأذكار بدون ضغط أو تشتيت.",
-    longEn:
-      "Al-Asr (العَصر) is a thoughtfully crafted Arabic daily planning and faith companion designed to bring focus and consistency to everyday routines. It unites Today & Calendar planning, personal goals and habits, daily Quran Wird progress tracking, morning and evening Adhkar, and calm daily reflection in a clean, responsive layout.",
-    longAr:
-      "تطبيق العَصر هو مساحة رقمية هادئة تجمع بين التخطيط اليومي ومتابعة الأوراد الإيمانية بسهولة وبلا تعقيد. يضم أقسام التخطيط والتقويم، إدارة المهام والأهداف والعادات، متابعة الورد اليومي من القرآن الكريم، أذكار الصباح والمساء، والمراجعة اليومية في واجهة عربية متوازنة ومريحة للعين.",
-    highlightsEn: [
-      "Unified Today view, calendar & daily priorities (#daily)",
-      "Daily Quran Wird tracker & morning/evening Adhkar",
-      "Habit streaks, personal goals & worship consistency",
-      "Calm Arabic RTL typography & distraction-free UX",
-    ],
-    highlightsAr: [
-      "واجهة التخطيط اليومي والتقويم ومتابعة الأولويات (#daily)",
-      "متابعة الورد اليومي من القرآن الكريم وأذكار الصباح والمساء",
-      "تتبع العادات والأهداف والعبادات وسلسلة الالتزام",
-      "تجربة استخدام عربية هادئة وخالية من التشتيت",
-    ],
-    stack: ["React", "Tailwind CSS", "Arabic RTL", "Responsive UI"],
-    link: "https://elaasar.vercel.app/#daily",
-    cover: alasrCover,
-    gallery: [alasrCover],
-    category: "react",
-  },
-  {
     id: "blood-bank",
     title: "Blood Bank",
     titleAr: "بنك الدم — منصة إدارة التبرع بالدم",
     featured: true,
+    domain: "healthcare",
     year: "2025",
     descEn:
       "A blood donation and management platform connecting donors with hospitals and patients to accelerate urgent blood requests.",
@@ -135,6 +151,7 @@ const projects: Project[] = [
     title: "Insight Stability Center",
     titleAr: "Insight Stability Center — منصة المعامل والأبحاث",
     featured: true,
+    domain: "healthcare",
     year: "2025",
     descEn:
       "A scientific research and pharmaceutical stability platform for managing industrial samples and analytical testing workflows.",
@@ -167,6 +184,7 @@ const projects: Project[] = [
     id: "kanban-board",
     title: "Kanban Board",
     titleAr: "لوحة Kanban لإدارة المهام",
+    domain: "productivity",
     descEn: "A task management Kanban board for organizing and tracking work items with drag and drop.",
     descAr: "لوحة إدارة مهام تفاعلية لتنظيم وتتبع المهام بالسحب والإفلات بطريقة Kanban.",
     longEn:
@@ -196,6 +214,7 @@ const projects: Project[] = [
     id: "youtube-clone",
     title: "YouTube Clone",
     titleAr: "منصة فيديوهات مشابهة ليوتيوب",
+    domain: "web",
     descEn: "A YouTube-inspired video platform with category browsing, search, and responsive playback UI.",
     descAr: "منصة فيديوهات مستوحاة من يوتيوب مع التصفح حسب التصنيف، البحث، وتصميم متجاوب.",
     longEn:
@@ -225,6 +244,7 @@ const projects: Project[] = [
     id: "weather-app",
     title: "Weather App",
     titleAr: "تطبيق حالة الطقس المباشر",
+    domain: "productivity",
     descEn: "A real-time weather forecasting app with city search and clean responsive metrics.",
     descAr: "تطبيق لعرض حالة الطقس ببيانات مباشرة مع البحث عن المدن وتصميم متجاوب.",
     longEn:
@@ -254,6 +274,7 @@ const projects: Project[] = [
     id: "prayer-times",
     title: "Prayer Times",
     titleAr: "تطبيق مواقيت الصلاة",
+    domain: "productivity",
     descEn: "An Islamic app to display daily prayer times by governorate/location with countdown timer.",
     descAr: "تطبيق إسلامي لعرض مواعيد الصلاة اليومية حسب المحافظة مع عدّاد تنازلي للصلاة القادمة.",
     longEn:
@@ -283,6 +304,7 @@ const projects: Project[] = [
     id: "social-Media",
     title: "Social Media Website",
     titleAr: "واجهة موقع تواصل اجتماعي",
+    domain: "web",
     descEn: "A social media UI with feeds, stories, themes, and interactive messaging layout.",
     descAr: "موقع سوشيال ميديا يعرض منشورات وتفاعلات وقصص بتصميم متجاوب.",
     longEn:
@@ -312,6 +334,7 @@ const projects: Project[] = [
     id: "eduction-Media",
     title: "Education Website",
     titleAr: "موقع تعليمي للكورسات",
+    domain: "web",
     descEn: "An education website for showcasing courses, instructors, and learning tracks.",
     descAr: "موقع تعليمي لعرض الكورسات والمدرسين والمحتوى التعليمي.",
     longEn:
@@ -341,6 +364,7 @@ const projects: Project[] = [
     id: "Tarvel",
     title: "Travel Website",
     titleAr: "موقع سياحة وسفر",
+    domain: "web",
     descEn: "A travel website to explore destinations, tour packages, and booking sections.",
     descAr: "موقع سفر لعرض الوجهات السياحية والعروض وأقسام الحجز بتصميم جذاب.",
     longEn:
@@ -370,6 +394,7 @@ const projects: Project[] = [
     id: "special",
     title: "Special Design Website",
     titleAr: "موقع أعمال Special Design",
+    domain: "web",
     descEn: "A modern agency & business landing website with interactive layout customization.",
     descAr: "موقع بزنس بتصميم حديث ومنظم مع تجربة متجاوبة.",
     longEn:
@@ -399,6 +424,7 @@ const projects: Project[] = [
     id: "food-website",
     title: "Food Website",
     titleAr: "موقع مطعم ومنيو أكلات",
+    domain: "web",
     descEn: "A restaurant website to showcase menus, signature dishes, and food services.",
     descAr: "موقع مطعم لعرض المنيو والأكلات والخدمات بشكل جذاب.",
     longEn:
@@ -428,6 +454,7 @@ const projects: Project[] = [
     id: "interior-elaasar",
     title: "Interior Design Website",
     titleAr: "موقع تصميم داخلي وديكور",
+    domain: "web",
     descEn: "An interior design website showcasing home decoration and architectural styling.",
     descAr: "موقع تصميم داخلي لعرض ديكورات المنازل وأفكار التصميم بشكل عصري.",
     longEn:
@@ -457,6 +484,7 @@ const projects: Project[] = [
     id: "elaasar-website",
     title: "Elaasar Classic Template",
     titleAr: "قالب الأعصر الكلاسيكي",
+    domain: "web",
     descEn: "A rich multi-section template with mega-menu, stats, events, and pricing components.",
     descAr: "قالب ويب متكامل يضم قائمة ضخمة وأقسام مقالات وإحصائيات وخطط أسعار.",
     longEn:
@@ -485,6 +513,7 @@ const projects: Project[] = [
     id: "photography-website",
     title: "Photography Portfolio Website",
     titleAr: "معرض أعمال تصوير فوتوغرافي",
+    domain: "web",
     descEn: "A photography portfolio website to showcase creative photos and visual galleries.",
     descAr: "موقع بورتفوليو للتصوير لعرض الصور والأعمال البصرية بشكل احترافي.",
     longEn:
@@ -514,6 +543,7 @@ const projects: Project[] = [
     id: "masbaa-website",
     title: "Masbaha (Zikr) Website",
     titleAr: "موقع السبحة الإلكترونية والأذكار",
+    domain: "productivity",
     descEn: "An Islamic web app for digital tasbeeh and daily remembrance counters.",
     descAr: "موقع إسلامي للسبحة الإلكترونية وعدّ الأذكار اليومية.",
     longEn:
@@ -541,38 +571,54 @@ const projects: Project[] = [
   },
 ];
 
+function matchesTab(p: Project, tab: ProjectFilterTab): boolean {
+  switch (tab) {
+    case "all":
+      return true;
+    case "featured":
+      return Boolean(p.featured);
+    case "fintech":
+      return p.domain === "fintech";
+    case "react":
+      return p.category === "react";
+    case "native":
+      return p.category === "native";
+  }
+}
+
 export function Projects() {
   const { t, lang } = useI18n();
   const reduced = usePrefersReducedMotion();
   const tier = useDeviceTier();
-  const [active, setActive] = useState<"all" | Category>("all");
+  const [active, setActive] = useState<ProjectFilterTab>("all");
   const [query, setQuery] = useState("");
   const [loading, setLoading] = useState(false);
   const [openProject, setOpenProject] = useState<Project | null>(null);
 
-  const filters: { value: "all" | Category; label: string }[] = [
-    { value: "all", label: t("projects.filter.all") },
-    { value: "react", label: "React" },
-    { value: "next", label: "Next.js" },
-    { value: "native", label: "Native" },
+  const tabs: { value: ProjectFilterTab; label: string; icon?: typeof Sparkles }[] = [
+    { value: "all", label: t("projects.filter.all"), icon: Layers },
+    { value: "featured", label: t("projects.filter.featured"), icon: Sparkles },
+    { value: "fintech", label: t("projects.filter.fintech"), icon: Wallet },
+    { value: "react", label: t("projects.filter.react") },
+    { value: "native", label: t("projects.filter.native") },
   ];
 
   const spotlightProjects = useMemo(
-    () => projects.filter((p) => p.id === "raseedi" || p.id === "al-asr"),
+    () => projects.filter((p) => p.id === "elaasar-cash" || p.id === "raseedi"),
     [],
   );
 
   const filtered = useMemo(() => {
     const q = query.trim().toLowerCase();
     return projects.filter((p) => {
-      const catMatch = active === "all" || p.category === active;
-      if (!catMatch) return false;
+      if (!matchesTab(p, active)) return false;
       if (!q) return true;
       const haystack = [
         p.title,
         p.titleAr ?? "",
         p.descEn,
         p.descAr,
+        p.domain ?? "",
         ...p.stack,
       ]
         .join(" ")
@@ -581,7 +627,7 @@ export function Projects() {
     });
   }, [active, query]);
 
-  const skeletonMs = reduced ? 0 : tier === "fast" ? 0 : tier === "slow" ? 420 : 200;
+  const skeletonMs = reduced ? 0 : tier === "fast" ? 0 : tier === "slow" ? 400 : 180;
 
   useEffect(() => {
     if (skeletonMs === 0) {
@@ -593,12 +639,12 @@ export function Projects() {
     return () => clearTimeout(id);
   }, [active, skeletonMs]);
 
-  const suggestions = filters
+  const suggestions = tabs
     .filter((f) => f.value !== active && f.value !== "all")
     .map((f) => ({
       value: f.value,
       label: f.label,
-      count: projects.filter((p) => p.category === f.value).length,
+      count: projects.filter((p) => matchesTab(p, f.value)).length,
     }))
     .filter((s) => s.count > 0);
 
@@ -606,7 +652,7 @@ export function Projects() {
 
   return (
     <section id="projects" className="py-24 relative">
-      <div className="max-w-6xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
         {/* Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
           <div>
@@ -622,7 +668,7 @@ export function Projects() {
           </p>
         </div>
 
-        {/* Flagship Spotlight (Raseedi & Al-Asr) */}
+        {/* Flagship Spotlight: Elaasar Cash & Raseedi */}
         {active === "all" && !query.trim() && (
           <div className="mb-14">
             <div className="inline-flex items-center gap-2 text-xs font-mono font-semibold text-primary mb-4">
@@ -632,127 +678,149 @@ export function Projects() {
 
             <div className="grid lg:grid-cols-2 gap-6">
               {spotlightProjects.map((p, idx) => (
-                <motion.article
+                <motion.div
                   key={p.id}
                   initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true, margin: "-40px" }}
                   transition={{ delay: reduced ? 0 : idx * 0.08, duration: 0.45 }}
                   whileHover={reduced ? undefined : { y: -4 }}
-                  onClick={() => setOpenProject(p)}
-                  className="group relative rounded-3xl border border-primary/30 bg-card shadow-[var(--shadow-elegant)] overflow-hidden flex flex-col cursor-pointer text-start"
                 >
-                  <div className="relative aspect-[16/9] overflow-hidden bg-muted">
-                    <img
-                      src={p.cover}
-                      alt={lang === "ar" && p.titleAr ? p.titleAr : p.title}
-                      width={1280}
-                      height={800}
-                      className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-card via-card/15 to-transparent" />
-                    <div className="absolute top-4 start-4 flex items-center gap-2">
-                      <span
-                        className="text-[11px] font-semibold px-3 py-1 rounded-full text-primary-foreground shadow-[var(--shadow-soft)]"
-                        style={{ background: "var(--gradient-primary)" }}
-                      >
-                        {lang === "ar" ? p.badgeAr : p.badgeEn}
-                      </span>
-                    </div>
-                    <div className="absolute top-4 end-4 opacity-0 group-hover:opacity-100 transition-opacity">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-surface border border-border text-xs font-medium">
-                        <Eye className="h-3.5 w-3.5" />
-                        {t("projects.details")}
-                      </span>
-                    </div>
-                  </div>
-
-                  <div className="p-6 md:p-7 flex flex-col flex-1 justify-between">
-                    <div>
-                      <h3 className="text-xl md:text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
-                        {lang === "ar" && p.titleAr ? p.titleAr : p.title}
-                      </h3>
-                      <p className="mt-2.5 text-sm md:text-base text-muted-foreground leading-relaxed">
-                        {lang === "ar" ? p.descAr : p.descEn}
-                      </p>
-
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {p.stack.map((s) => (
-                          <span
-                            key={s}
-                            className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-accent text-accent-foreground"
-                          >
-                            {s}
-                          </span>
-                        ))}
+                  <SpotlightCard
+                    onClick={() => setOpenProject(p)}
+                    className="group border-primary/30 shadow-[var(--shadow-elegant)] flex flex-col cursor-pointer text-start h-full"
+                  >
+                    <div className="relative aspect-[16/9] overflow-hidden bg-muted">
+                      <img
+                        src={p.cover}
+                        alt={lang === "ar" && p.titleAr ? p.titleAr : p.title}
+                        width={1280}
+                        height={800}
+                        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/15 to-transparent" />
+                      <div className="absolute top-4 start-4 flex items-center gap-2">
+                        <span
+                          className="text-[11px] font-semibold px-3 py-1 rounded-full text-primary-foreground shadow-[var(--shadow-soft)]"
+                          style={{ background: "var(--gradient-primary)" }}
+                        >
+                          {lang === "ar" ? p.badgeAr : p.badgeEn}
+                        </span>
+                      </div>
+                      <div className="absolute top-4 end-4 opacity-0 group-hover:opacity-100 transition-opacity">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full glass-surface border border-border text-xs font-medium">
+                          <Eye className="h-3.5 w-3.5" />
+                          {t("projects.details")}
+                        </span>
                       </div>
                     </div>
 
-                    <div className="mt-6 pt-5 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
-                      <div className="flex items-center gap-3">
-                        <a
-                          href={p.link}
-                          onClick={(e) => e.stopPropagation()}
-                          target="_blank"
-                          rel="noreferrer"
-                          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-semibold shadow-[var(--shadow-soft)] hover:opacity-95 transition-opacity"
-                        >
-                          {t("projects.live")}
-                          <ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-[-90deg]" />
-                        </a>
-                        {p.repo && (
+                    <div className="p-6 md:p-7 flex flex-col flex-1 justify-between">
+                      <div>
+                        <h3 className="text-xl md:text-2xl font-bold tracking-tight group-hover:text-primary transition-colors">
+                          {lang === "ar" && p.titleAr ? p.titleAr : p.title}
+                        </h3>
+                        <p className="mt-2.5 text-sm md:text-base text-muted-foreground leading-relaxed">
+                          {lang === "ar" ? p.descAr : p.descEn}
+                        </p>
+
+                        <ul className="mt-4 space-y-1.5">
+                          {(lang === "ar" ? p.highlightsAr : p.highlightsEn)
+                            .slice(0, 2)
+                            .map((hl) => (
+                              <li
+                                key={hl}
+                                className="flex items-start gap-2 text-xs text-muted-foreground"
+                              >
+                                <CheckCircle2 className="h-3.5 w-3.5 text-primary mt-0.5 shrink-0" />
+                                <span>{hl}</span>
+                              </li>
+                            ))}
+                        </ul>
+
+                        <div className="mt-4 flex flex-wrap gap-1.5">
+                          {p.stack.map((s) => (
+                            <span
+                              key={s}
+                              className="font-mono text-[11px] px-2.5 py-1 rounded-full bg-accent text-accent-foreground"
+                            >
+                              {s}
+                            </span>
+                          ))}
+                        </div>
+                      </div>
+
+                      <div className="mt-6 pt-5 border-t border-border/70 flex flex-wrap items-center justify-between gap-3">
+                        <div className="flex items-center gap-3">
                           <a
-                            href={p.repo}
+                            href={p.link}
                             onClick={(e) => e.stopPropagation()}
                             target="_blank"
                             rel="noreferrer"
-                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border bg-background/60 hover:border-primary/60 hover:text-primary text-xs font-semibold transition-colors"
+                            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-primary text-primary-foreground text-xs font-semibold shadow-[var(--shadow-soft)] hover:opacity-95 transition-opacity"
                           >
-                            <Github className="h-3.5 w-3.5" />
-                            {t("projects.code")}
+                            {t("projects.live")}
+                            <ArrowUpRight className="h-3.5 w-3.5 rtl:rotate-[-90deg]" />
                           </a>
-                        )}
+                          {p.repo && (
+                            <a
+                              href={p.repo}
+                              onClick={(e) => e.stopPropagation()}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-full border border-border bg-background/60 hover:border-primary/60 hover:text-primary text-xs font-semibold transition-colors"
+                            >
+                              <Github className="h-3.5 w-3.5" />
+                              {t("projects.code")}
+                            </a>
+                          )}
+                        </div>
+                        <span className="text-xs font-medium text-muted-foreground group-hover:text-primary transition-colors">
+                          {t("projects.details")} →
+                        </span>
                       </div>
-                      <span className="text-xs font-medium text-muted-foreground group-hover:text-primary transition-colors">
-                        {t("projects.details")} →
-                      </span>
                     </div>
-                  </div>
-                </motion.article>
+                  </SpotlightCard>
+                </motion.div>
               ))}
             </div>
           </div>
         )}
 
-        {/* Filter & Search Toolbar */}
+        {/* Interactive Filter Tabs + Search Bar */}
         <LayoutGroup>
-          <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
-            <motion.div layout className="flex flex-wrap gap-2">
-              {filters.map((f) => {
+          <div className="rounded-3xl border border-border/80 bg-card/60 backdrop-blur-md p-3 sm:p-4 mb-8 flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 shadow-[var(--shadow-card)]">
+            <motion.div
+              layout
+              role="tablist"
+              aria-label={t("projects.title")}
+              className="flex flex-wrap gap-1.5"
+            >
+              {tabs.map((f) => {
                 const isActive = active === f.value;
-                const count =
-                  f.value === "all"
-                    ? projects.length
-                    : projects.filter((p) => p.category === f.value).length;
+                const count = projects.filter((p) => matchesTab(p, f.value)).length;
+                const Icon = f.icon;
                 return (
                   <motion.button
                     key={f.value}
                     type="button"
+                    role="tab"
+                    aria-selected={isActive}
                     layout
                     onClick={() => setActive(f.value)}
                     whileHover={reduced ? undefined : { y: -1 }}
-                    whileTap={reduced ? undefined : { scale: 0.96 }}
+                    whileTap={reduced ? undefined : { scale: 0.97 }}
                     transition={{ type: "spring", stiffness: 500, damping: 36 }}
-                    className={`relative px-4 py-2 text-sm font-medium rounded-full border transition-colors cursor-pointer ${
+                    className={`relative px-3.5 sm:px-4 py-2 text-xs sm:text-sm font-semibold rounded-2xl transition-colors cursor-pointer ${
                       isActive
-                        ? "border-transparent text-primary-foreground"
-                        : "border-border bg-card hover:border-primary/60 hover:text-primary"
+                        ? "text-primary-foreground"
+                        : "text-muted-foreground hover:text-foreground hover:bg-muted/60"
                     }`}
                   >
                     {isActive && (
                       <motion.span
-                        layoutId="filter-pill"
-                        className="absolute inset-0 rounded-full shadow-[var(--shadow-soft)]"
+                        layoutId="project-tab-pill"
+                        className="absolute inset-0 rounded-2xl shadow-[var(--shadow-soft)]"
                         style={{ background: "var(--gradient-primary)" }}
                         transition={
                           reduced
@@ -762,16 +830,15 @@ export function Projects() {
                       />
                     )}
                     <span className="relative inline-flex items-center gap-1.5">
+                      {Icon && <Icon className="h-3.5 w-3.5" />}
                       {f.label}
-                      <motion.span
-                        layout
-                        transition={{ type: "spring", stiffness: 500, damping: 36 }}
-                        className={`text-[10px] min-w-[1.25rem] text-center px-1.5 py-0.5 rounded-full ${
-                          isActive ? "bg-white/25" : "bg-muted text-muted-foreground"
+                      <span
+                        className={`text-[10px] font-mono min-w-[1.3rem] text-center px-1.5 py-0.5 rounded-full ${
+                          isActive ? "bg-white/25 text-white" : "bg-muted text-muted-foreground"
                         }`}
                       >
                         <AnimatedCount value={count} />
-                      </motion.span>
+                      </span>
                     </span>
                   </motion.button>
                 );
@@ -779,7 +846,7 @@ export function Projects() {
             </motion.div>
 
             {/* Search Input */}
-            <div className="relative w-full md:w-80">
+            <div className="relative w-full xl:w-80 shrink-0">
               <Search className="h-4 w-4 text-muted-foreground absolute start-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
               <input
                 type="search"
@@ -787,7 +854,7 @@ export function Projects() {
                 onChange={(e) => setQuery(e.target.value)}
                 placeholder={t("projects.search.placeholder")}
                 aria-label={t("projects.search.placeholder")}
-                className="w-full h-10 ps-10 pe-9 rounded-full border border-border bg-card text-sm placeholder:text-muted-foreground/70 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
+                className="w-full h-10 ps-10 pe-9 rounded-2xl border border-border bg-background/80 text-sm placeholder:text-muted-foreground/70 outline-none focus:border-primary focus:ring-2 focus:ring-primary/20 transition-all"
               />
               {query && (
                 <button
@@ -802,7 +869,7 @@ export function Projects() {
             </div>
           </div>
 
-          {/* All Projects Grid */}
+          {/* Filtered Projects Grid */}
           <motion.div layout className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
             <AnimatePresence mode="popLayout" initial={false}>
               {loading ? (
@@ -825,7 +892,7 @@ export function Projects() {
                   onResetSearch={() => setQuery("")}
                   onPick={(v) => {
                     setQuery("");
-                    setActive(v as "all" | Category);
+                    setActive(v as ProjectFilterTab);
                   }}
                 />
               ) : (
@@ -843,7 +910,7 @@ export function Projects() {
                     }}
                     whileHover={reduced ? undefined : { y: -5 }}
                     onClick={() => setOpenProject(p)}
-                    className="group relative rounded-3xl border border-border bg-card shadow-[var(--shadow-card)] hover:border-primary/40 hover:shadow-[var(--shadow-elegant)] transition-all overflow-hidden flex flex-col cursor-pointer text-start"
+                    className="group relative rounded-3xl border border-border bg-card shadow-[var(--shadow-card)] hover:border-primary/45 hover:shadow-[var(--shadow-elegant)] transition-all overflow-hidden flex flex-col cursor-pointer text-start"
                   >
                     <div className="relative aspect-[16/10] overflow-hidden bg-muted">
                       <img
@@ -854,14 +921,18 @@ export function Projects() {
                         height={800}
                         className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/15 to-transparent opacity-70 group-hover:opacity-40 transition-opacity" />
+                      <div className="absolute inset-0 bg-gradient-to-t from-card via-card/15 to-transparent opacity-75 group-hover:opacity-40 transition-opacity" />
 
                       <span className="absolute top-3 start-3 text-[10px] font-mono uppercase tracking-wider px-2.5 py-1 rounded-full glass-surface border border-border font-semibold">
-                        {p.category === "next"
-                          ? "Next.js"
-                          : p.category === "native"
-                            ? "Native"
-                            : "React"}
+                        {p.domain === "fintech"
+                          ? lang === "ar"
+                            ? "كاش ومالية"
+                            : "Fintech"
+                          : p.category === "next"
+                            ? "Next.js"
+                            : p.category === "native"
+                              ? "Native"
+                              : "React"}
                       </span>
 
                       {p.featured && (

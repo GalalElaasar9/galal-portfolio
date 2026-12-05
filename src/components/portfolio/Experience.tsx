@@ -1,7 +1,8 @@
 import { motion } from "framer-motion";
 import { Briefcase } from "lucide-react";
-import { useI18n } from "@/lib/i18n";
 import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
+import { useI18n } from "@/lib/i18n";
+import { SpotlightCard } from "./SpotlightCard";
 
 export function Experience() {
   const { t } = useI18n();
@@ -14,7 +15,7 @@ export function Experience() {
       company: t("exp.role1.company"),
       period: t("exp.role1.period"),
       body: t("exp.role1.body"),
-      tags: ["React", "Next.js", "TypeScript", "Supabase", "PWA"],
+      tags: ["React", "Next.js", "TypeScript", "Supabase", "Firebase", "PWA"],
     },
     {
       index: "02",
@@ -36,7 +37,7 @@ export function Experience() {
 
   return (
     <section id="experience" className="py-24 bg-muted/25 border-y border-border/50">
-      <div className="max-w-5xl mx-auto px-6">
+      <div className="max-w-7xl mx-auto px-6 sm:px-8">
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
           <div>
             <p className="text-xs font-mono font-semibold text-primary tracking-widest uppercase">
@@ -66,7 +67,7 @@ export function Experience() {
                   <Briefcase className="h-3 w-3 text-primary" />
                 </span>
 
-                <div className="rounded-3xl border border-border bg-card p-6 md:p-7 shadow-[var(--shadow-card)] hover:border-primary/40 transition-colors">
+                <SpotlightCard className="p-6 md:p-7">
                   <div className="flex flex-wrap items-center justify-between gap-2">
                     <div className="flex items-center gap-3">
                       <span className="font-mono text-xs px-2.5 py-1 rounded-lg bg-primary/10 text-primary font-semibold">
@@ -94,7 +95,7 @@ export function Experience() {
                       </span>
                     ))}
                   </div>
-                </div>
+                </SpotlightCard>
               </motion.div>
             ))}
           </div>

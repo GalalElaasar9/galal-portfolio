@@ -1,6 +1,7 @@
 import type { ReactNode } from "react";
 
 export type Category = "react" | "next" | "native";
+export type ProjectFilterTab = "all" | "featured" | "fintech" | "react" | "native";
 
 export type Project = {
   id: string;
@@ -18,6 +19,7 @@ export type Project = {
   cover: string;
   gallery: string[];
   category: Category;
+  domain?: "fintech" | "healthcare" | "productivity" | "web";
   featured?: boolean;
   badgeEn?: string;
   badgeAr?: string;

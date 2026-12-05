@@ -1,132 +1,161 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none">
   <defs>
-    <linearGradient id="asr-bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
-      <stop offset="0%" stop-color="#0b0f19" />
-      <stop offset="50%" stop-color="#13162b" />
-      <stop offset="100%" stop-color="#0c1518" />
+    <linearGradient id="ec-bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#12070b" />
+      <stop offset="50%" stop-color="#150d18" />
+      <stop offset="100%" stop-color="#090d16" />
     </linearGradient>
-    <radialGradient id="asr-glow-1" cx="0.78" cy="0.2" r="0.55">
-      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24" />
-      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    <radialGradient id="ec-glow-red" cx="0.78" cy="0.18" r="0.6">
+      <stop offset="0%" stop-color="#e60000" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#e60000" stop-opacity="0" />
     </radialGradient>
-    <radialGradient id="asr-glow-2" cx="0.22" cy="0.8" r="0.55">
-      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.24" />
-      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    <radialGradient id="ec-glow-emerald" cx="0.22" cy="0.82" r="0.55">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.2" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
     </radialGradient>
-    <linearGradient id="asr-gold" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#fbbf24" />
-      <stop offset="100%" stop-color="#d97706" />
+    <linearGradient id="ec-red" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#f43f5e" />
+      <stop offset="100%" stop-color="#e60000" />
     </linearGradient>
-    <linearGradient id="asr-violet" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#818cf8" />
-      <stop offset="100%" stop-color="#6366f1" />
+    <linearGradient id="ec-emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
     </linearGradient>
   </defs>
 
-  <rect width="1280" height="800" fill="url(#asr-bg)" />
-  <rect width="1280" height="800" fill="url(#asr-glow-1)" />
-  <rect width="1280" height="800" fill="url(#asr-glow-2)" />
+  <rect width="1280" height="800" fill="url(#ec-bg)" />
+  <rect width="1280" height="800" fill="url(#ec-glow-red)" />
+  <rect width="1280" height="800" fill="url(#ec-glow-emerald)" />
 
-  <!-- Geometric Islamic Star Accent Subtle -->
-  <g opacity="0.06" stroke="#fbbf24" stroke-width="1.5">
-    <circle cx="1050" cy="180" r="140" />
-    <circle cx="1050" cy="180" r="95" />
-    <rect x="982" y="112" width="136" height="136" transform="rotate(45 1050 180)" />
-    <rect x="982" y="112" width="136" height="136" />
+  <!-- Subtle architectural grid -->
+  <g stroke="#f43f5e" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 160 H1280 M0 320 H1280 M0 480 H1280 M0 640 H1280" />
+    <path d="M256 0 V800 M512 0 V800 M768 0 V800 M1024 0 V800" />
   </g>
 
-  <!-- App Window -->
-  <rect x="84" y="68" width="1112" height="664" rx="28" fill="#101423" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="2" />
+  <!-- Main App Window -->
+  <rect x="76" y="64" width="1128" height="672" rx="28" fill="#0d111a" stroke="#f43f5e" stroke-opacity="0.3" stroke-width="2" />
 
-  <!-- Top Header -->
-  <rect x="84" y="68" width="1112" height="76" rx="28" fill="#14192b" />
-  <rect x="84" y="116" width="1112" height="28" fill="#14192b" />
-  <line x1="84" y1="144" x2="1196" y2="144" stroke="#242b42" stroke-width="1.5" />
+  <!-- Right Sidebar (RTL) -->
+  <rect x="960" y="64" width="244" height="672" rx="28" fill="#111622" />
+  <rect x="960" y="64" width="32" height="672" fill="#111622" />
+  <line x1="960" y1="64" x2="960" y2="736" stroke="#222a3d" stroke-width="1.5" />
 
-  <!-- Brand Right -->
-  <rect x="1096" y="84" width="46" height="46" rx="14" fill="url(#asr-gold)" />
-  <circle cx="1119" cy="107" r="11" fill="#101423" />
-  <circle cx="1124" cy="104" r="9" fill="url(#asr-gold)" />
-  <text x="1078" y="106" text-anchor="end" font-family="Cairo, sans-serif" font-size="24" font-weight="800" fill="#fef3c7">العَصر</text>
-  <text x="1078" y="126" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">رفيق التخطيط اليومي والأوراد الإيمانية</text>
+  <!-- Brand Mark in Sidebar -->
+  <circle cx="1152" cy="112" r="22" fill="url(#ec-red)" />
+  <path d="M1152 100 a10 10 0 0 0 -10 10 c0 3.7 2 6.9 5 8.6 v-3.6 a5 5 0 1 1 10 0 v3.6 c3 -1.7 5 -4.9 5 -8.6 a10 10 0 0 0 -10 -10 z" fill="#ffffff" />
+  <text x="1120" y="109" text-anchor="end" font-family="Cairo, sans-serif" font-size="20" font-weight="800" fill="#ffffff">الأعصر كاش</text>
+  <text x="1120" y="128" text-anchor="end" font-family="Cairo, sans-serif" font-size="11" fill="#fb7185">إدارة فودافون كاش والمبيعات</text>
 
-  <!-- Nav Tabs Center -->
-  <rect x="440" y="88" width="380" height="38" rx="19" fill="#0b0f19" stroke="#242b42" />
-  <rect x="708" y="92" width="106" height="30" rx="15" fill="url(#asr-gold)" />
-  <text x="761" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="800" fill="#0b0f19">اليوم #daily</text>
-  <text x="646" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">الورد والقرآن</text>
-  <text x="546" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">الأذكار</text>
-  <text x="474" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">الأهداف</text>
+  <!-- Sidebar Nav Items -->
+  <g transform="translate(982, 168)">
+    <rect x="0" y="0" width="200" height="42" rx="12" fill="#171e2e" />
+    <text x="180" y="26" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="600" fill="#94a3b8">دليل العملاء والمحافظ</text>
 
-  <!-- Left Date Pill -->
-  <rect x="122" y="90" width="180" height="34" rx="17" fill="#1e243a" stroke="#334155" />
-  <text x="212" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">هدوء · تركيز · استمرارية</text>
+    <rect x="0" y="52" width="200" height="42" rx="12" fill="url(#ec-red)" />
+    <text x="180" y="78" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="800" fill="#ffffff">دفتر اليومية #daily</text>
 
-  <!-- Main Grid: Right (Daily Wird & Adhkar) + Left (Tasks & Habits) -->
-  <!-- Right Column: Quran Wird Card -->
-  <rect x="652" y="172" width="504" height="248" rx="24" fill="#151b2e" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.5" />
-  <rect x="684" y="198" width="118" height="28" rx="14" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.35" />
-  <text x="743" y="216" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#fcd34d">ورد ما بعد الفجر</text>
-  <text x="1122" y="216" text-anchor="end" font-family="Cairo, sans-serif" font-size="19" font-weight="800" fill="#fef3c7">الورد اليومي من القرآن الكريم</text>
-  <text x="1122" y="244" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">متابعة قراءة الأوراد اليومية بسلاسة وبدون ضغط</text>
+    <rect x="0" y="104" width="200" height="42" rx="12" fill="#141a28" />
+    <text x="180" y="130" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="600" fill="#94a3b8">مخزون الأجهزة والمبيعات</text>
 
-  <rect x="684" y="270" width="440" height="66" rx="16" fill="#0d1220" stroke="#242b42" />
-  <text x="1100" y="298" text-anchor="end" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">سورة الكهف / الورد الثابت — 10 صفحات</text>
-  <text x="1100" y="320" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#34d399">✓ تم إنجاز 8 صفحات اليوم</text>
-  <rect x="708" y="296" width="120" height="12" rx="6" fill="#1e293b" />
-  <rect x="732" y="296" width="96" height="12" rx="6" fill="url(#asr-gold)" />
+    <rect x="0" y="156" width="200" height="42" rx="12" fill="#141a28" />
+    <text x="180" y="182" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="600" fill="#94a3b8">حسابات العملاء والموردين</text>
 
-  <!-- Adhkar Pills -->
-  <rect x="912" y="352" width="212" height="44" rx="12" fill="#1e243a" stroke="#f59e0b" stroke-opacity="0.3" />
-  <text x="1098" y="379" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#fde68a">أذكار الصباح · مكتملة</text>
-  <rect x="684" y="352" width="212" height="44" rx="12" fill="#1e243a" stroke="#6366f1" stroke-opacity="0.35" />
-  <text x="870" y="379" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#c7d2fe">أذكار المساء · 12 / 16</text>
+    <rect x="0" y="208" width="200" height="42" rx="12" fill="#141a28" />
+    <text x="180" y="234" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="600" fill="#94a3b8">مصفوفة الليميت والحدود</text>
 
-  <!-- Right Bottom: Worship & Review -->
-  <rect x="652" y="440" width="504" height="256" rx="24" fill="#151b2e" stroke="#242b42" stroke-width="1.5" />
-  <text x="1122" y="480" text-anchor="end" font-family="Cairo, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">العبادات والسنن والمراجعة</text>
-  <g transform="translate(684, 504)">
-    <rect x="0" y="0" width="210" height="72" rx="16" fill="#0d1220" stroke="#242b42" />
-    <text x="190" y="30" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">السنن الرواتب</text>
-    <text x="190" y="54" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#34d399">10 / 12 ركعة</text>
+    <rect x="0" y="260" width="200" height="42" rx="12" fill="#141a28" />
+    <text x="180" y="286" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="600" fill="#94a3b8">التقارير ورأس المال</text>
 
-    <rect x="230" y="0" width="210" height="72" rx="16" fill="#0d1220" stroke="#242b42" />
-    <text x="420" y="30" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">سلسلة الالتزام</text>
-    <text x="420" y="54" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#fbbf24">21 يوم متواصل</text>
-
-    <rect x="0" y="90" width="440" height="76" rx="16" fill="#0d1220" stroke="#242b42" />
-    <text x="420" y="120" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">مراجعة اليوم وتأملات هادئة</text>
-    <text x="420" y="144" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">«الاستمرارية الهادئة يوميًا خير من الانقطاع بعد الحماس»</text>
+    <rect x="0" y="456" width="200" height="72" rx="16" fill="#0d1720" stroke="#10b981" stroke-opacity="0.35" />
+    <circle cx="176" cy="482" r="5" fill="#34d399" />
+    <text x="162" y="486" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#6ee7b7">مزامنة سحابية فورية</text>
+    <text x="180" y="510" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="11" fill="#94a3b8">Firebase + WebSocket</text>
   </g>
 
-  <!-- Left Column: Daily Tasks & Habits Planner -->
-  <rect x="124" y="172" width="504" height="524" rx="24" fill="#151b2e" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.5" />
-  <text x="596" y="216" text-anchor="end" font-family="Cairo, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">التخطيط ومهام اليوم</text>
-  <text x="596" y="242" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">تنظيم المهام والأهداف والعادات في مساحة واحدة</text>
+  <!-- Main Workspace Area (Left of Sidebar) -->
+  <!-- Top Bar -->
+  <rect x="108" y="92" width="160" height="36" rx="18" fill="url(#ec-red)" />
+  <text x="188" y="115" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="800" fill="#ffffff">+ تحويل جديد</text>
 
-  <!-- Task Items -->
-  <g transform="translate(156, 272)">
-    <rect x="0" y="0" width="440" height="76" rx="18" fill="#0d1220" stroke="#10b981" stroke-opacity="0.35" />
-    <circle cx="408" cy="38" r="13" fill="#10b981" />
-    <path d="M402 38 L406 42 L414 33" stroke="#0b0f19" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="380" y="34" text-anchor="end" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">تخطيط أولويات اليوم بعد الفجر</text>
-    <text x="380" y="56" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#6ee7b7">الأولوية الأولى · مكتملة</text>
+  <rect x="282" y="92" width="152" height="36" rx="18" fill="#171e2e" stroke="#28324a" />
+  <text x="358" y="115" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#e2e8f0">جرد وتقفيل اليوم</text>
 
-    <rect x="0" y="94" width="440" height="76" rx="18" fill="#0d1220" stroke="#6366f1" stroke-opacity="0.35" />
-    <circle cx="408" cy="132" r="13" fill="url(#asr-violet)" />
-    <path d="M402 132 L406 136 L414 127" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
-    <text x="380" y="128" text-anchor="end" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">جلسة عمل مركّز — تطوير الواجهة</text>
-    <text x="380" y="150" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#a5b4fc">90 دقيقة تركيز عميق</text>
+  <rect x="448" y="92" width="136" height="36" rx="18" fill="#0d231d" stroke="#10b981" stroke-opacity="0.4" />
+  <text x="516" y="115" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#6ee7b7">تصدير Excel</text>
 
-    <rect x="0" y="188" width="440" height="76" rx="18" fill="#0d1220" stroke="#242b42" />
-    <circle cx="408" cy="226" r="13" stroke="#64748b" stroke-width="2" />
-    <text x="380" y="222" text-anchor="end" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">قراءة 20 دقيقة قبل النوم</text>
-    <text x="380" y="244" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">عادة يومية · متبقية</text>
+  <text x="928" y="116" text-anchor="end" font-family="Cairo, sans-serif" font-size="20" font-weight="800" fill="#f8fafc">دفتر اليومية وحركة الكاش</text>
 
-    <rect x="0" y="282" width="440" height="110" rx="18" fill="#0f172a" stroke="#242b42" />
-    <text x="416" y="314" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#fde68a">نسبة إنجاز اليوم</text>
-    <text x="416" y="346" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="800" fill="#ffffff">84%</text>
-    <rect x="24" y="362" width="392" height="12" rx="6" fill="#1e293b" />
-    <rect x="88" y="362" width="328" height="12" rx="6" fill="url(#asr-violet)" />
-  </g>
+  <!-- 3 KPI Stat Cards -->
+  <!-- Card 1 (Right): Remaining Global Limit -->
+  <rect x="664" y="152" width="264" height="156" rx="20" fill="#121826" stroke="#10b981" stroke-opacity="0.38" stroke-width="1.5" />
+  <text x="904" y="186" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#94a3b8">إجمالي الليميت المتبقي</text>
+  <text x="904" y="230" text-anchor="end" font-family="JetBrains Mono, Cairo, sans-serif" font-size="28" font-weight="800" fill="#ffffff">184,500 <tspan font-size="14" fill="#34d399">ج.م</tspan></text>
+  <rect x="688" y="256" width="216" height="8" rx="4" fill="#1e293b" />
+  <rect x="742" y="256" width="162" height="8" rx="4" fill="url(#ec-emerald)" />
+  <text x="904" y="286" text-anchor="end" font-family="Cairo, sans-serif" font-size="11" fill="#6ee7b7">75% متاح عبر المحافظ</text>
+
+  <!-- Card 2 (Middle): Today Transfers -->
+  <rect x="386" y="152" width="262" height="156" rx="20" fill="#121826" stroke="#f43f5e" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="624" y="186" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#94a3b8">تحويلات اليوم</text>
+  <text x="624" y="230" text-anchor="end" font-family="JetBrains Mono, Cairo, sans-serif" font-size="28" font-weight="800" fill="#fb7185">42,850 <tspan font-size="14" fill="#fda4af">ج.م</tspan></text>
+  <rect x="410" y="256" width="214" height="8" rx="4" fill="#1e293b" />
+  <rect x="448" y="256" width="176" height="8" rx="4" fill="url(#ec-red)" />
+  <text x="624" y="286" text-anchor="end" font-family="Cairo, sans-serif" font-size="11" fill="#fda4af">36 عملية مسجلة اليوم</text>
+
+  <!-- Card 3 (Left): Cash Drawer & Profit -->
+  <rect x="108" y="152" width="262" height="156" rx="20" fill="#121826" stroke="#28324a" stroke-width="1.5" />
+  <text x="346" y="186" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#94a3b8">صافي عمولات ومبيعات</text>
+  <text x="346" y="230" text-anchor="end" font-family="JetBrains Mono, Cairo, sans-serif" font-size="28" font-weight="800" fill="#fbbf24">3,420 <tspan font-size="14" fill="#fde68a">ج.م</tspan></text>
+  <rect x="132" y="256" width="214" height="8" rx="4" fill="#1e293b" />
+  <rect x="186" y="256" width="160" height="8" rx="4" fill="#fbbf24" />
+  <text x="346" y="286" text-anchor="end" font-family="Cairo, sans-serif" font-size="11" fill="#fde68a">فودافون كاش · إنستاباي · مخزون</text>
+
+  <!-- Daily Log Ledger Table -->
+  <rect x="108" y="330" width="820" height="376" rx="22" fill="#121826" stroke="#222a3d" stroke-width="1.5" />
+  <text x="900" y="368" text-anchor="end" font-family="Cairo, sans-serif" font-size="16" font-weight="800" fill="#f8fafc">أحدث عمليات دفتر اليومية</text>
+  <rect x="136" y="346" width="110" height="28" rx="14" fill="#1e293b" />
+  <text x="191" y="364" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#cbd5e1">وضع الكاشير: مؤمّن</text>
+
+  <!-- Table Header -->
+  <rect x="132" y="388" width="772" height="36" rx="10" fill="#171f30" />
+  <text x="880" y="410" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#94a3b8">العملية / المحفظة</text>
+  <text x="640" y="410" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#94a3b8">النوع</text>
+  <text x="450" y="410" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#94a3b8">المبلغ</text>
+  <text x="260" y="410" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#94a3b8">الحالة</text>
+
+  <!-- Row 1 -->
+  <line x1="132" y1="484" x2="904" y2="484" stroke="#1e2638" />
+  <text x="880" y="460" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">تحويل فودافون كاش — 0109••••214</text>
+  <rect x="572" y="442" width="84" height="26" rx="13" fill="#e60000" fill-opacity="0.18" />
+  <text x="614" y="459" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#fda4af">صادر كاش</text>
+  <text x="450" y="460" text-anchor="end" font-family="JetBrains Mono, sans-serif" font-size="14" font-weight="700" fill="#ffffff">5,000 ج.م</text>
+  <rect x="180" y="442" width="88" height="26" rx="13" fill="#10b981" fill-opacity="0.16" />
+  <text x="224" y="459" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#6ee7b7">مكتمل ✓</text>
+
+  <!-- Row 2 -->
+  <line x1="132" y1="544" x2="904" y2="544" stroke="#1e2638" />
+  <text x="880" y="520" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">استلام إنستاباي — حساب المبيعات</text>
+  <rect x="572" y="502" width="84" height="26" rx="13" fill="#10b981" fill-opacity="0.18" />
+  <text x="614" y="519" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#6ee7b7">وارد لحظي</text>
+  <text x="450" y="520" text-anchor="end" font-family="JetBrains Mono, sans-serif" font-size="14" font-weight="700" fill="#34d399">+8,400 ج.م</text>
+  <rect x="180" y="502" width="88" height="26" rx="13" fill="#10b981" fill-opacity="0.16" />
+  <text x="224" y="519" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#6ee7b7">مؤكد ✓</text>
+
+  <!-- Row 3 -->
+  <line x1="132" y1="604" x2="904" y2="604" stroke="#1e2638" />
+  <text x="880" y="580" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">بيع هاتف + إكسسوار (فاتورة #408)</text>
+  <rect x="572" y="562" width="84" height="26" rx="13" fill="#6366f1" fill-opacity="0.2" />
+  <text x="614" y="579" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#a5b4fc">مبيعات POS</text>
+  <text x="450" y="580" text-anchor="end" font-family="JetBrains Mono, sans-serif" font-size="14" font-weight="700" fill="#ffffff">12,500 ج.م</text>
+  <rect x="180" y="562" width="88" height="26" rx="13" fill="#fbbf24" fill-opacity="0.16" />
+  <text x="224" y="579" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#fde68a">إيصال مطبوع</text>
+
+  <!-- Row 4 -->
+  <text x="880" y="640" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#f1f5f9">سداد حساب مورد — دفعة المخزون</text>
+  <rect x="572" y="622" width="84" height="26" rx="13" fill="#f59e0b" fill-opacity="0.18" />
+  <text x="614" y="639" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#fcd34d">حساب مورد</text>
+  <text x="450" y="640" text-anchor="end" font-family="JetBrains Mono, sans-serif" font-size="14" font-weight="700" fill="#fb7185">-6,200 ج.م</text>
+  <rect x="180" y="622" width="88" height="26" rx="13" fill="#10b981" fill-opacity="0.16" />
+  <text x="224" y="639" text-anchor="middle" font-family="Cairo, sans-serif" font-size="11" font-weight="700" fill="#6ee7b7">مرحّل ✓</text>
 </svg>

@@ -354,7 +354,7 @@ const projects: Project[] = [
       "تنقل سلس بين أقسام الموقع",
     ],
     stack: ["HTML", "CSS", "JavaScript", "Font Awesome"],
-    link: "https://education-website-0100.netlify.app/",
+    link: "https://education-ecru-five.vercel.app/",
     repo: "https://github.com/GalalElaasar9/Education-website.git",
     cover: education,
     gallery: [education],

@@ -13,7 +13,7 @@ export function ProjectSkeleton({ tier = "normal" }: { tier?: DeviceTier }) {
     <div
       role="status"
       aria-label="Loading project"
-      className="rounded-2xl border border-border bg-card overflow-hidden flex flex-col animate-pulse"
+      className="rounded-3xl border border-border bg-card overflow-hidden flex flex-col animate-pulse"
     >
       <div className="aspect-[16/10] bg-muted/70 relative overflow-hidden">
         <div className={`absolute inset-0 -translate-x-full ${shimmerClass}`} />

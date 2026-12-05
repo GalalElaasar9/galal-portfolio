@@ -1,0 +1,110 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none">
+  <defs>
+    <linearGradient id="ras-bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#041511" />
+      <stop offset="55%" stop-color="#07221c" />
+      <stop offset="100%" stop-color="#0a1220" />
+    </linearGradient>
+    <radialGradient id="ras-glow" cx="0.25" cy="0.2" r="0.65">
+      <stop offset="0%" stop-color="#10b981" stop-opacity="0.32" />
+      <stop offset="100%" stop-color="#10b981" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="ras-card" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0f2922" />
+      <stop offset="100%" stop-color="#0b1824" />
+    </linearGradient>
+    <linearGradient id="ras-emerald" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#34d399" />
+      <stop offset="100%" stop-color="#059669" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#ras-bg)" />
+  <rect width="1280" height="800" fill="url(#ras-glow)" />
+
+  <!-- Subtle grid -->
+  <g stroke="#10b981" stroke-opacity="0.06" stroke-width="1">
+    <path d="M0 160 H1280 M0 320 H1280 M0 480 H1280 M0 640 H1280" />
+    <path d="M256 0 V800 M512 0 V800 M768 0 V800 M1024 0 V800" />
+  </g>
+
+  <!-- App Window Frame -->
+  <rect x="84" y="68" width="1112" height="664" rx="28" fill="#09131c" stroke="#10b981" stroke-opacity="0.28" stroke-width="2" />
+
+  <!-- Top Navbar inside App -->
+  <rect x="84" y="68" width="1112" height="74" rx="28" fill="#0c1b26" />
+  <rect x="84" y="114" width="1112" height="28" fill="#0c1b26" />
+  <line x1="84" y1="142" x2="1196" y2="142" stroke="#1e3a3a" stroke-width="1.5" />
+
+  <!-- Brand Mark Right (RTL) -->
+  <rect x="1096" y="85" width="44" height="44" rx="14" fill="url(#ras-emerald)" />
+  <text x="1118" y="115" text-anchor="middle" font-family="Cairo, Tajawal, sans-serif" font-size="22" font-weight="800" fill="#ffffff">£</text>
+  <text x="1078" y="106" text-anchor="end" font-family="Cairo, Tajawal, sans-serif" font-size="22" font-weight="800" fill="#ecfdf5">رصيدي</text>
+  <text x="1078" y="126" text-anchor="end" font-family="Cairo, Tajawal, sans-serif" font-size="12" font-weight="500" fill="#6ee7b7">متتبع الدخل والطلاب والمصروفات</text>
+
+  <!-- Sync & PWA Badges Left -->
+  <rect x="122" y="90" width="168" height="34" rx="17" fill="#064e3b" fill-opacity="0.65" stroke="#10b981" stroke-opacity="0.4" />
+  <circle cx="268" cy="107" r="5" fill="#34d399" />
+  <text x="252" y="112" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#a7f3d0">مزامنة فورية · PWA</text>
+
+  <rect x="304" y="90" width="144" height="34" rx="17" fill="#132234" stroke="#334155" />
+  <text x="376" y="112" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="600" fill="#94a3b8">Supabase + Firebase</text>
+
+  <!-- Row 1: Two Hero Balance Cards -->
+  <!-- Right Card: Net Remaining Balance -->
+  <rect x="652" y="170" width="504" height="206" rx="24" fill="url(#ras-card)" stroke="#10b981" stroke-opacity="0.45" stroke-width="1.5" />
+  <rect x="680" y="196" width="112" height="28" rx="14" fill="#10b981" fill-opacity="0.16" stroke="#10b981" stroke-opacity="0.35" />
+  <text x="736" y="214" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="700" fill="#6ee7b7">متبقي 78%</text>
+  <text x="1122" y="216" text-anchor="end" font-family="Cairo, sans-serif" font-size="17" font-weight="700" fill="#d1fae5">صافي الرصيد المتبقي</text>
+  <text x="1122" y="242" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">الدخل المحصل ناقص إجمالي المسحوبات</text>
+  <text x="1122" y="302" text-anchor="end" font-family="Plus Jakarta Sans, Cairo, sans-serif" font-size="46" font-weight="800" fill="#ffffff">27,450 <tspan font-size="22" fill="#34d399">ج.م</tspan></text>
+  <line x1="680" y1="328" x2="1128" y2="328" stroke="#1e3a3a" />
+  <text x="1122" y="354" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">المحصل: <tspan fill="#e2e8f0" font-weight="700">35,200 ج.م</tspan></text>
+  <text x="680" y="354" text-anchor="start" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">المسحوب: <tspan fill="#fb7185" font-weight="700">7,750 ج.م</tspan></text>
+
+  <!-- Left Card: Monthly Goal & Students -->
+  <rect x="124" y="170" width="504" height="206" rx="24" fill="#0d1826" stroke="#1e293b" stroke-width="1.5" />
+  <text x="596" y="212" text-anchor="end" font-family="Cairo, sans-serif" font-size="17" font-weight="700" fill="#f1f5f9">الهدف الشهري وحسابات الطلاب</text>
+  <text x="596" y="238" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">تم تحقيق 88% من هدف 40,000 ج.م</text>
+  <!-- Progress Bar -->
+  <rect x="156" y="262" width="440" height="14" rx="7" fill="#1e293b" />
+  <rect x="210" y="262" width="386" height="14" rx="7" fill="url(#ras-emerald)" />
+  <!-- Mini KPI Pills -->
+  <rect x="386" y="298" width="210" height="54" rx="14" fill="#112233" stroke="#1e3a4f" />
+  <text x="576" y="320" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">الطلاب النشطون</text>
+  <text x="576" y="341" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#38bdf8">24 طالب</text>
+
+  <rect x="156" y="298" width="214" height="54" rx="14" fill="#112233" stroke="#1e3a4f" />
+  <text x="350" y="320" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">مستحقات قادمة</text>
+  <text x="350" y="341" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#fbbf24">4,800 ج.م</text>
+
+  <!-- Row 2: Charts Area -->
+  <!-- Right: Bar Chart (Monthly Growth) -->
+  <rect x="468" y="400" width="688" height="296" rx="24" fill="#0d1826" stroke="#1e293b" stroke-width="1.5" />
+  <text x="1122" y="440" text-anchor="end" font-family="Cairo, sans-serif" font-size="17" font-weight="700" fill="#f8fafc">مؤشر نمو الدخل عبر الأشهر</text>
+  <text x="1122" y="464" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#64748b">مقارنة إجمالي الدخل الشهري (Recharts)</text>
+
+  <!-- Chart Bars -->
+  <g transform="translate(510, 495)">
+    <line x1="0" y1="150" x2="600" y2="150" stroke="#1e293b" stroke-width="1.5" />
+    <rect x="24" y="88" width="48" height="62" rx="10" fill="#065f46" />
+    <rect x="112" y="64" width="48" height="86" rx="10" fill="#047857" />
+    <rect x="200" y="74" width="48" height="76" rx="10" fill="#059669" />
+    <rect x="288" y="42" width="48" height="108" rx="10" fill="#10b981" />
+    <rect x="376" y="54" width="48" height="96" rx="10" fill="#10b981" />
+    <rect x="464" y="18" width="48" height="132" rx="10" fill="url(#ras-emerald)" />
+    <rect x="552" y="30" width="48" height="120" rx="10" fill="#34d399" />
+  </g>
+
+  <!-- Left: Category Donut Chart -->
+  <rect x="124" y="400" width="320" height="296" rx="24" fill="#0d1826" stroke="#1e293b" stroke-width="1.5" />
+  <text x="412" y="440" text-anchor="end" font-family="Cairo, sans-serif" font-size="16" font-weight="700" fill="#f8fafc">توزيع مصادر الدخل</text>
+  <g transform="translate(284, 560)">
+    <circle r="70" fill="none" stroke="#1e293b" stroke-width="22" />
+    <circle r="70" fill="none" stroke="#10b981" stroke-width="22" stroke-dasharray="220 440" stroke-dashoffset="0" transform="rotate(-90)" />
+    <circle r="70" fill="none" stroke="#38bdf8" stroke-width="22" stroke-dasharray="120 440" stroke-dashoffset="-220" transform="rotate(-90)" />
+    <circle r="70" fill="none" stroke="#fbbf24" stroke-width="22" stroke-dasharray="100 440" stroke-dashoffset="-340" transform="rotate(-90)" />
+    <text y="-4" text-anchor="middle" font-family="Plus Jakarta Sans, sans-serif" font-size="22" font-weight="800" fill="#ffffff">100%</text>
+    <text y="18" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">مصنّف</text>
+  </g>
+</svg>

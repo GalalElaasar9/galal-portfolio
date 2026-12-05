@@ -1,70 +1,157 @@
 import { motion } from "framer-motion";
+import { Cloud, Cpu, Database, Palette } from "lucide-react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useI18n } from "@/lib/i18n";
 
-const skills = [
-  { name: "HTML5", level: 95 },
-  { name: "CSS3", level: 95 },
-  { name: "Sass", level: 95 },
-  { name: "JavaScript", level: 90 },
-  { name: "TypeScript", level: 85 },
-  { name: "React.js", level: 85 },
-  { name: "Next.js", level: 80 },
-  { name: "Tailwind Css", level: 95 },
-];
-
-const tools = ["HTML5" , "CSS3" , "Sass" , "JavaScript" , "TypeScript" , "React.js (Hooks, Context API)" , "Redux Toolkit",  "Zustand" , "Data Fetching: Axios, React Query" , "Next Js" , "CMS" , "Tailwind Css", "MUI", "Bootsrap" , "Git", "GitHub"];
-
 export function Skills() {
-  const { t } = useI18n();
+  const { t, lang } = useI18n();
+  const reduced = usePrefersReducedMotion();
+
+  const groups = [
+    {
+      icon: Cpu,
+      titleEn: "Core & Frameworks",
+      titleAr: "الأساسيات وأطر العمل",
+      items: [
+        { name: "React.js", level: 92 },
+        { name: "Next.js", level: 84 },
+        { name: "TypeScript", level: 88 },
+        { name: "JavaScript (ES6+)", level: 92 },
+        { name: "HTML5 & Semantic Web", level: 96 },
+      ],
+    },
+    {
+      icon: Palette,
+      titleEn: "Styling, UI & Motion",
+      titleAr: "التصميم والحركة والواجهات",
+      items: [
+        { name: "Tailwind CSS", level: 95 },
+        { name: "CSS3 & Sass / SCSS", level: 94 },
+        { name: "Framer Motion", level: 88 },
+        { name: "MUI & Radix / shadcn", level: 85 },
+        { name: "Bootstrap", level: 90 },
+      ],
+    },
+    {
+      icon: Database,
+      titleEn: "State, Data & Charts",
+      titleAr: "إدارة الحالة والبيانات",
+      items: [
+        { name: "Zustand & Context API", level: 90 },
+        { name: "Redux Toolkit", level: 84 },
+        { name: "React Query & Axios", level: 88 },
+        { name: "Recharts Visualization", level: 85 },
+      ],
+    },
+    {
+      icon: Cloud,
+      titleEn: "Cloud, Auth & PWA",
+      titleAr: "السحابة والمصادقة و PWA",
+      items: [
+        { name: "Supabase Realtime", level: 86 },
+        { name: "Firebase Auth & Cloud", level: 84 },
+        { name: "Clerk & Hygraph CMS", level: 82 },
+        { name: "PWA & Service Workers", level: 86 },
+        { name: "Git & GitHub", level: 92 },
+      ],
+    },
+  ];
+
+  const allTools = [
+    "React 19",
+    "Next.js",
+    "TypeScript",
+    "JavaScript",
+    "Tailwind CSS",
+    "Framer Motion",
+    "Zustand",
+    "Redux Toolkit",
+    "React Query",
+    "Axios",
+    "Recharts",
+    "Supabase",
+    "Firebase",
+    "Clerk",
+    "Hygraph CMS",
+    "PWA",
+    "Sass",
+    "MUI",
+    "Bootstrap",
+    "Git & GitHub",
+  ];
+
   return (
     <section id="skills" className="py-24">
-      <div className="max-w-5xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <p className="text-sm font-medium text-primary tracking-widest uppercase">
-            {t("skills.kicker")}
-          </p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight">
-            {t("skills.title")}
-          </h2>
+      <div className="max-w-6xl mx-auto px-6">
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p className="text-xs font-mono font-semibold text-primary tracking-widest uppercase">
+              {t("skills.kicker")}
+            </p>
+            <h2 className="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight">
+              {t("skills.title")}
+            </h2>
+          </div>
+          <p className="text-sm text-muted-foreground max-w-sm">{t("skills.subtitle")}</p>
         </div>
 
-        <div className="grid md:grid-cols-2 gap-x-10 gap-y-6">
-          {skills.map((s, i) => (
+        <div className="grid md:grid-cols-2 gap-6">
+          {groups.map((g, gi) => (
             <motion.div
-              key={s.name}
-              initial={{ opacity: 0, y: 20 }}
+              key={g.titleEn}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ delay: i * 0.05 }}
+              viewport={{ once: true, margin: "-50px" }}
+              transition={{ delay: reduced ? 0 : gi * 0.06, duration: 0.45 }}
+              className="rounded-3xl border border-border bg-card p-6 md:p-7 shadow-[var(--shadow-card)]"
             >
-              <div className="flex justify-between text-sm mb-2">
-                <span className="font-medium">{s.name}</span>
-                <span className="text-muted-foreground">{s.level}%</span>
+              <div className="flex items-center gap-3 mb-6">
+                <div className="h-10 w-10 rounded-xl bg-primary/10 text-primary grid place-items-center">
+                  <g.icon className="h-5 w-5" />
+                </div>
+                <h3 className="text-lg font-bold">
+                  {lang === "ar" ? g.titleAr : g.titleEn}
+                </h3>
               </div>
-              <div className="h-2 rounded-full bg-muted overflow-hidden">
-                <motion.div
-                  initial={{ width: 0 }}
-                  whileInView={{ width: `${s.level}%` }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 1, ease: "easeOut", delay: i * 0.05 }}
-                  className="h-full rounded-full"
-                  style={{ background: "var(--gradient-primary)" }}
-                />
+
+              <div className="space-y-4">
+                {g.items.map((s, si) => (
+                  <div key={s.name}>
+                    <div className="flex justify-between text-xs sm:text-sm mb-1.5">
+                      <span className="font-medium text-foreground">{s.name}</span>
+                      <span className="font-mono text-muted-foreground">{s.level}%</span>
+                    </div>
+                    <div className="h-2 rounded-full bg-muted overflow-hidden">
+                      <motion.div
+                        initial={reduced ? { width: `${s.level}%` } : { width: 0 }}
+                        whileInView={{ width: `${s.level}%` }}
+                        viewport={{ once: true }}
+                        transition={{
+                          duration: reduced ? 0 : 0.9,
+                          ease: "easeOut",
+                          delay: reduced ? 0 : si * 0.05,
+                        }}
+                        className="h-full rounded-full"
+                        style={{ background: "var(--gradient-primary)" }}
+                      />
+                    </div>
+                  </div>
+                ))}
               </div>
             </motion.div>
           ))}
         </div>
 
-        <div className="mt-12 flex flex-wrap justify-center gap-2">
-          {tools.map((tool, i) => (
+        <div className="mt-10 flex flex-wrap justify-center gap-2">
+          {allTools.map((tool, i) => (
             <motion.span
               key={tool}
-              initial={{ opacity: 0, scale: 0.9 }}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, scale: 0.94 }}
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
-              transition={{ delay: i * 0.03 }}
-              whileHover={{ y: -3, scale: 1.05 }}
-              className="px-3.5 py-1.5 rounded-full border border-border bg-card text-sm hover:border-primary/60 hover:text-primary transition-colors cursor-default"
+              transition={{ delay: reduced ? 0 : i * 0.02 }}
+              whileHover={reduced ? undefined : { y: -2 }}
+              className="font-mono text-xs px-3.5 py-1.5 rounded-full border border-border bg-card hover:border-primary/60 hover:text-primary transition-colors cursor-default"
             >
               {tool}
             </motion.span>

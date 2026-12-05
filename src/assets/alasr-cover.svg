@@ -1,0 +1,132 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 800" width="1280" height="800" fill="none">
+  <defs>
+    <linearGradient id="asr-bg" x1="0" y1="0" x2="1280" y2="800" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0b0f19" />
+      <stop offset="50%" stop-color="#13162b" />
+      <stop offset="100%" stop-color="#0c1518" />
+    </linearGradient>
+    <radialGradient id="asr-glow-1" cx="0.78" cy="0.2" r="0.55">
+      <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#f59e0b" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="asr-glow-2" cx="0.22" cy="0.8" r="0.55">
+      <stop offset="0%" stop-color="#6366f1" stop-opacity="0.24" />
+      <stop offset="100%" stop-color="#6366f1" stop-opacity="0" />
+    </radialGradient>
+    <linearGradient id="asr-gold" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fbbf24" />
+      <stop offset="100%" stop-color="#d97706" />
+    </linearGradient>
+    <linearGradient id="asr-violet" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#818cf8" />
+      <stop offset="100%" stop-color="#6366f1" />
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="800" fill="url(#asr-bg)" />
+  <rect width="1280" height="800" fill="url(#asr-glow-1)" />
+  <rect width="1280" height="800" fill="url(#asr-glow-2)" />
+
+  <!-- Geometric Islamic Star Accent Subtle -->
+  <g opacity="0.06" stroke="#fbbf24" stroke-width="1.5">
+    <circle cx="1050" cy="180" r="140" />
+    <circle cx="1050" cy="180" r="95" />
+    <rect x="982" y="112" width="136" height="136" transform="rotate(45 1050 180)" />
+    <rect x="982" y="112" width="136" height="136" />
+  </g>
+
+  <!-- App Window -->
+  <rect x="84" y="68" width="1112" height="664" rx="28" fill="#101423" stroke="#f59e0b" stroke-opacity="0.25" stroke-width="2" />
+
+  <!-- Top Header -->
+  <rect x="84" y="68" width="1112" height="76" rx="28" fill="#14192b" />
+  <rect x="84" y="116" width="1112" height="28" fill="#14192b" />
+  <line x1="84" y1="144" x2="1196" y2="144" stroke="#242b42" stroke-width="1.5" />
+
+  <!-- Brand Right -->
+  <rect x="1096" y="84" width="46" height="46" rx="14" fill="url(#asr-gold)" />
+  <circle cx="1119" cy="107" r="11" fill="#101423" />
+  <circle cx="1124" cy="104" r="9" fill="url(#asr-gold)" />
+  <text x="1078" y="106" text-anchor="end" font-family="Cairo, sans-serif" font-size="24" font-weight="800" fill="#fef3c7">العَصر</text>
+  <text x="1078" y="126" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">رفيق التخطيط اليومي والأوراد الإيمانية</text>
+
+  <!-- Nav Tabs Center -->
+  <rect x="440" y="88" width="380" height="38" rx="19" fill="#0b0f19" stroke="#242b42" />
+  <rect x="708" y="92" width="106" height="30" rx="15" fill="url(#asr-gold)" />
+  <text x="761" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="800" fill="#0b0f19">اليوم #daily</text>
+  <text x="646" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">الورد والقرآن</text>
+  <text x="546" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">الأذكار</text>
+  <text x="474" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">الأهداف</text>
+
+  <!-- Left Date Pill -->
+  <rect x="122" y="90" width="180" height="34" rx="17" fill="#1e243a" stroke="#334155" />
+  <text x="212" y="112" text-anchor="middle" font-family="Cairo, sans-serif" font-size="13" font-weight="600" fill="#e2e8f0">هدوء · تركيز · استمرارية</text>
+
+  <!-- Main Grid: Right (Daily Wird & Adhkar) + Left (Tasks & Habits) -->
+  <!-- Right Column: Quran Wird Card -->
+  <rect x="652" y="172" width="504" height="248" rx="24" fill="#151b2e" stroke="#f59e0b" stroke-opacity="0.35" stroke-width="1.5" />
+  <rect x="684" y="198" width="118" height="28" rx="14" fill="#f59e0b" fill-opacity="0.14" stroke="#f59e0b" stroke-opacity="0.35" />
+  <text x="743" y="216" text-anchor="middle" font-family="Cairo, sans-serif" font-size="12" font-weight="700" fill="#fcd34d">ورد ما بعد الفجر</text>
+  <text x="1122" y="216" text-anchor="end" font-family="Cairo, sans-serif" font-size="19" font-weight="800" fill="#fef3c7">الورد اليومي من القرآن الكريم</text>
+  <text x="1122" y="244" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">متابعة قراءة الأوراد اليومية بسلاسة وبدون ضغط</text>
+
+  <rect x="684" y="270" width="440" height="66" rx="16" fill="#0d1220" stroke="#242b42" />
+  <text x="1100" y="298" text-anchor="end" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#f8fafc">سورة الكهف / الورد الثابت — 10 صفحات</text>
+  <text x="1100" y="320" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#34d399">✓ تم إنجاز 8 صفحات اليوم</text>
+  <rect x="708" y="296" width="120" height="12" rx="6" fill="#1e293b" />
+  <rect x="732" y="296" width="96" height="12" rx="6" fill="url(#asr-gold)" />
+
+  <!-- Adhkar Pills -->
+  <rect x="912" y="352" width="212" height="44" rx="12" fill="#1e243a" stroke="#f59e0b" stroke-opacity="0.3" />
+  <text x="1098" y="379" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#fde68a">أذكار الصباح · مكتملة</text>
+  <rect x="684" y="352" width="212" height="44" rx="12" fill="#1e243a" stroke="#6366f1" stroke-opacity="0.35" />
+  <text x="870" y="379" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#c7d2fe">أذكار المساء · 12 / 16</text>
+
+  <!-- Right Bottom: Worship & Review -->
+  <rect x="652" y="440" width="504" height="256" rx="24" fill="#151b2e" stroke="#242b42" stroke-width="1.5" />
+  <text x="1122" y="480" text-anchor="end" font-family="Cairo, sans-serif" font-size="18" font-weight="700" fill="#f8fafc">العبادات والسنن والمراجعة</text>
+  <g transform="translate(684, 504)">
+    <rect x="0" y="0" width="210" height="72" rx="16" fill="#0d1220" stroke="#242b42" />
+    <text x="190" y="30" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">السنن الرواتب</text>
+    <text x="190" y="54" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#34d399">10 / 12 ركعة</text>
+
+    <rect x="230" y="0" width="210" height="72" rx="16" fill="#0d1220" stroke="#242b42" />
+    <text x="420" y="30" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">سلسلة الالتزام</text>
+    <text x="420" y="54" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="18" font-weight="800" fill="#fbbf24">21 يوم متواصل</text>
+
+    <rect x="0" y="90" width="440" height="76" rx="16" fill="#0d1220" stroke="#242b42" />
+    <text x="420" y="120" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#e2e8f0">مراجعة اليوم وتأملات هادئة</text>
+    <text x="420" y="144" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">«الاستمرارية الهادئة يوميًا خير من الانقطاع بعد الحماس»</text>
+  </g>
+
+  <!-- Left Column: Daily Tasks & Habits Planner -->
+  <rect x="124" y="172" width="504" height="524" rx="24" fill="#151b2e" stroke="#6366f1" stroke-opacity="0.32" stroke-width="1.5" />
+  <text x="596" y="216" text-anchor="end" font-family="Cairo, sans-serif" font-size="19" font-weight="800" fill="#f8fafc">التخطيط ومهام اليوم</text>
+  <text x="596" y="242" text-anchor="end" font-family="Cairo, sans-serif" font-size="13" fill="#94a3b8">تنظيم المهام والأهداف والعادات في مساحة واحدة</text>
+
+  <!-- Task Items -->
+  <g transform="translate(156, 272)">
+    <rect x="0" y="0" width="440" height="76" rx="18" fill="#0d1220" stroke="#10b981" stroke-opacity="0.35" />
+    <circle cx="408" cy="38" r="13" fill="#10b981" />
+    <path d="M402 38 L406 42 L414 33" stroke="#0b0f19" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="380" y="34" text-anchor="end" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">تخطيط أولويات اليوم بعد الفجر</text>
+    <text x="380" y="56" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#6ee7b7">الأولوية الأولى · مكتملة</text>
+
+    <rect x="0" y="94" width="440" height="76" rx="18" fill="#0d1220" stroke="#6366f1" stroke-opacity="0.35" />
+    <circle cx="408" cy="132" r="13" fill="url(#asr-violet)" />
+    <path d="M402 132 L406 136 L414 127" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" />
+    <text x="380" y="128" text-anchor="end" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#f1f5f9">جلسة عمل مركّز — تطوير الواجهة</text>
+    <text x="380" y="150" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#a5b4fc">90 دقيقة تركيز عميق</text>
+
+    <rect x="0" y="188" width="440" height="76" rx="18" fill="#0d1220" stroke="#242b42" />
+    <circle cx="408" cy="226" r="13" stroke="#64748b" stroke-width="2" />
+    <text x="380" y="222" text-anchor="end" font-family="Cairo, sans-serif" font-size="15" font-weight="700" fill="#e2e8f0">قراءة 20 دقيقة قبل النوم</text>
+    <text x="380" y="244" text-anchor="end" font-family="Cairo, sans-serif" font-size="12" fill="#94a3b8">عادة يومية · متبقية</text>
+
+    <rect x="0" y="282" width="440" height="110" rx="18" fill="#0f172a" stroke="#242b42" />
+    <text x="416" y="314" text-anchor="end" font-family="Cairo, sans-serif" font-size="14" font-weight="700" fill="#fde68a">نسبة إنجاز اليوم</text>
+    <text x="416" y="346" text-anchor="end" font-family="Plus Jakarta Sans, sans-serif" font-size="30" font-weight="800" fill="#ffffff">84%</text>
+    <rect x="24" y="362" width="392" height="12" rx="6" fill="#1e293b" />
+    <rect x="88" y="362" width="328" height="12" rx="6" fill="url(#asr-violet)" />
+  </g>
+</svg>

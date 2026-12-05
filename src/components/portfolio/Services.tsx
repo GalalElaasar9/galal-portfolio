@@ -1,48 +1,96 @@
 import { motion } from "framer-motion";
 import { Code2, Gauge, Layers, Sparkles } from "lucide-react";
+import { usePrefersReducedMotion } from "@/hooks/use-prefers-reduced-motion";
 import { useI18n } from "@/lib/i18n";
 
 export function Services() {
   const { t } = useI18n();
+  const reduced = usePrefersReducedMotion();
+
   const services = [
-    { icon: Code2, title: t("svc.web.title"), body: t("svc.web.body") },
-    { icon: Layers, title: t("svc.ui.title"), body: t("svc.ui.body") },
-    { icon: Sparkles, title: t("svc.motion.title"), body: t("svc.motion.body") },
-    { icon: Gauge, title: t("svc.perf.title"), body: t("svc.perf.body") },
+    {
+      index: "01",
+      icon: Code2,
+      title: t("svc.web.title"),
+      body: t("svc.web.body"),
+      tags: ["React", "Next.js", "TypeScript"],
+    },
+    {
+      index: "02",
+      icon: Layers,
+      title: t("svc.ui.title"),
+      body: t("svc.ui.body"),
+      tags: ["Tailwind CSS", "Design Systems", "RTL"],
+    },
+    {
+      index: "03",
+      icon: Sparkles,
+      title: t("svc.motion.title"),
+      body: t("svc.motion.body"),
+      tags: ["Framer Motion", "Micro-interactions"],
+    },
+    {
+      index: "04",
+      icon: Gauge,
+      title: t("svc.perf.title"),
+      body: t("svc.perf.body"),
+      tags: ["Lighthouse 95+", "PWA", "Caching"],
+    },
   ];
 
   return (
-    <section id="services" className="py-24">
+    <section id="services" className="py-24 bg-muted/25 border-y border-border/50">
       <div className="max-w-6xl mx-auto px-6">
-        <div className="text-center mb-12">
-          <p className="text-sm font-medium text-primary tracking-widest uppercase">
-            {t("svc.kicker")}
-          </p>
-          <h2 className="mt-2 text-3xl md:text-4xl font-bold tracking-tight">{t("svc.title")}</h2>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-12">
+          <div>
+            <p className="text-xs font-mono font-semibold text-primary tracking-widest uppercase">
+              {t("svc.kicker")}
+            </p>
+            <h2 className="mt-2 text-3xl md:text-4xl font-extrabold tracking-tight">
+              {t("svc.title")}
+            </h2>
+          </div>
+          <p className="text-sm text-muted-foreground max-w-sm">{t("svc.subtitle")}</p>
         </div>
 
         <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
           {services.map((s, i) => (
             <motion.div
-              key={s.title}
-              initial={{ opacity: 0, y: 30 }}
+              key={s.index}
+              initial={reduced ? { opacity: 0 } : { opacity: 0, y: 24 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-60px" }}
-              transition={{ delay: i * 0.08, duration: 0.5 }}
-              whileHover={{ y: -6 }}
-              className="group relative rounded-2xl border border-border bg-card p-6 overflow-hidden hover:border-primary/40 transition-colors"
+              transition={{ delay: reduced ? 0 : i * 0.07, duration: 0.45 }}
+              whileHover={reduced ? undefined : { y: -6 }}
+              className="group relative rounded-3xl border border-border bg-card p-6 overflow-hidden shadow-[var(--shadow-card)] hover:border-primary/45 transition-all flex flex-col justify-between"
             >
               <div
                 aria-hidden
-                className="absolute -top-16 -end-16 h-36 w-36 rounded-full opacity-0 group-hover:opacity-60 transition-opacity blur-3xl pointer-events-none"
+                className="absolute -top-20 -end-20 h-40 w-40 rounded-full opacity-0 group-hover:opacity-45 transition-opacity blur-3xl pointer-events-none"
                 style={{ background: "var(--gradient-primary)" }}
               />
               <div className="relative">
-                <div className="h-11 w-11 grid place-items-center rounded-xl bg-primary/10 text-primary mb-4 group-hover:scale-110 transition-transform">
-                  <s.icon className="h-5 w-5" />
+                <div className="flex items-center justify-between mb-5">
+                  <div className="h-11 w-11 grid place-items-center rounded-2xl bg-primary/10 text-primary group-hover:scale-110 transition-transform">
+                    <s.icon className="h-5 w-5" />
+                  </div>
+                  <span className="font-mono text-xs text-muted-foreground font-semibold">
+                    {s.index}
+                  </span>
                 </div>
-                <h3 className="font-semibold">{s.title}</h3>
-                <p className="mt-2 text-sm text-muted-foreground">{s.body}</p>
+                <h3 className="text-lg font-bold tracking-tight">{s.title}</h3>
+                <p className="mt-2.5 text-sm text-muted-foreground leading-relaxed">{s.body}</p>
+              </div>
+
+              <div className="relative mt-6 pt-4 border-t border-border/60 flex flex-wrap gap-1.5">
+                {s.tags.map((tag) => (
+                  <span
+                    key={tag}
+                    className="font-mono text-[10px] px-2 py-0.5 rounded-full bg-accent text-accent-foreground"
+                  >
+                    {tag}
+                  </span>
+                ))}
               </div>
             </motion.div>
           ))}
